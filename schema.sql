@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  age INTEGER NOT NULL,
+  sex TEXT NOT NULL,
+  height_cm REAL NOT NULL,
+  weight_kg REAL NOT NULL,
+  goal TEXT NOT NULL,
+  activity_factor REAL NOT NULL DEFAULT 1.55,
+  calorie_target INTEGER NOT NULL DEFAULT 2000,
+  protein_target INTEGER NOT NULL DEFAULT 150,
+  carb_target INTEGER NOT NULL DEFAULT 200,
+  fat_target INTEGER NOT NULL DEFAULT 60,
+  reset_token TEXT,
+  reset_expires_at TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS meals (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  food_name TEXT NOT NULL,
+  meal_type TEXT NOT NULL,
+  calories INTEGER NOT NULL,
+  protein REAL NOT NULL,
+  carbs REAL NOT NULL,
+  fats REAL NOT NULL,
+  eaten_at TEXT NOT NULL,
+  notes TEXT,
+  FOREIGN KEY(user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS weight_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  weight_kg REAL NOT NULL,
+  logged_at TEXT NOT NULL,
+  FOREIGN KEY(user_id) REFERENCES users(id)
+);
